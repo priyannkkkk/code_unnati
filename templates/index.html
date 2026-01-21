@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flight Route Explorer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>✈ Flight Route Explorer</h1>
+
+    <label>Source Airport</label>
+    <select id="source">
+        {% for a in airports %}
+        <option value="{{ a }}">{{ a }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Destination Airport</label>
+    <select id="destination">
+        {% for a in airports %}
+        <option value="{{ a }}">{{ a }}</option>
+        {% endfor %}
+    </select>
+
+    <button onclick="findRoute()">Find Optimal Route</button>
+
+    <div id="result"></div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
